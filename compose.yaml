@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: moneyflow
+      POSTGRES_USER: moneyflow
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-moneyflow_local_2026}
+    volumes:
+      - moneyflow_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U moneyflow -d moneyflow"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  app:
+    build: .
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: moneyflow
+      DB_USER: moneyflow
+      DB_PASSWORD: ${DB_PASSWORD:-moneyflow_local_2026}
+      PORT: 3000
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  moneyflow_data:

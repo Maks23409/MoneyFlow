@@ -1,0 +1,1 @@
+{"name":"moneyflow","version":"1.0.0","private":true,"type":"module","scripts":{"start":"node server.mjs","demo":"node --disable-warning=ExperimentalWarning demo.mjs","test":"node --test test.mjs"},"engines":{"node":">=22.13.0"},"dependencies":{"pg":"8.13.1"}}
